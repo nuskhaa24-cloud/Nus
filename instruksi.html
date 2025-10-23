@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-white">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Responsif dengan Latar Belakang Kustom</title>
+    <!-- Impor Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Hapus Impor Font Inter yang Lama -->
+    <style>
+        /* Mengatur font default ke Tahoma sesuai permintaan */
+        body {
+            font-family: 'Tahoma', sans-serif;
+            
+            /* Latar Belakang Utama */
+            background-image: url('https://fyyzfjooysfhasahnddc.supabase.co/storage/v1/object/sign/bg/Screenshot%202025-10-22%20230125.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8zN2VjNGFhMC1mZWVlLTRmYmItOWNmOC03YjI5OTM3Y2U5OTYiLCJhbGciOiJIUzI5NiJ9.eyJ1cmwiOiJiZy9TY3JlZW5zaG90IDIwMjUtMTAtMjIgMjMwMTI5LnBuZyIsImlhdCI6MTc2MTE4NjkxMiwiZXhwIjoxNzYxNzkxNzEyfQ.kQrbRbZT-G9Jhu-ijhJSJ--munxH-Euo5hBv5YiClsw');
+            
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            
+            /* Overlay Gelap */
+            background-color: rgba(0, 0, 0, 0.4);
+            background-blend-mode: darken;
+        }
+
+        /* == GRID SEMENTARA (BISA DIHAPUS) == */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(rgba(0, 255, 0, 0.1) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(0, 255, 0, 0.1) 2px, transparent 2px);
+            background-size: 
+                10px 10px, 
+                10px 10px, 
+                100px 100px, 
+                100px 100px;
+            background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+            z-index: 9997; /* Diubah: Di bawah ruler */
+            pointer-events: none; /* Agar tidak bisa diklik */
+        }
+        /* == AKHIR DARI GRID SEMENTARA == */
+
+        /* == RULER SEMENTARA (BISA DIHAPUS) == */
+        #ruler-top {
+            position: fixed;
+            top: 0;
+            left: 30px; /* Sisakan ruang untuk ruler kiri */
+            right: 0;
+            height: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid #ccc;
+            z-index: 9999;
+            pointer-events: none;
+            font-size: 10px;
+            color: #000;
+            /* DIUBAH: Hapus background-image, tambahkan position & overflow */
+            position: relative;
+            overflow: hidden;
+        }
+        #ruler-left {
+            position: fixed;
+            top: 30px; /* Sisakan ruang untuk ruler atas */
+            left: 0;
+            bottom: 0;
+            width: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-right: 1px solid #ccc;
+            z-index: 9999;
+            pointer-events: none;
+            font-size: 10px;
+            color: #000;
+            /* DIUBAH: Hapus background-image, tambahkan position & overflow */
+            position: relative;
+            overflow: hidden;
+        }
+        /* Kotak pojok untuk ruler */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 10000;
+            border-right: 1px solid #ccc;
+            border-bottom: 1px solid #ccc;
+        }
+        /* == AKHIR DARI RULER SEMENTARA == */
+
+    </style>
+</head>
+<!-- Diubah: Body sekarang menjadi container viewport, tidak lagi scrollable --><body class="h-screen relative overflow-hidden"> 
+
+    <!-- RULER SEMENTARA -->
+    <div id="ruler-top"></div>
+    <div id="ruler-left"></div>
+
+    <!-- Gambar Atas (Header) --><!-- (FIXED) 'top-0' mentok ke atas --><!-- Diubah: max-w-lg menjadi max-w-2xl --><img src="https://fyyzfjooysfhasahnddc.supabase.co/storage/v1/object/public/Assets/header.png" 
+         alt="Header Aplikasi" 
+         class="fixed top-0 left-1/2 -translate-x-1/2 w-11/12 max-w-2xl h-auto z-30"> 
+
+    <!-- REFAKTOR: Container <main> yang scrollable (absolute inset-0) DIHAPUS. --><!-- "Kotak Merah" sekarang diposisikan secara absolut sesuai CSS Anda --><!-- 'left-0' dan 'right-0' untuk mentok ke samping --><!-- DIUBAH: 'top-20' menjadi 'top-24' untuk ruang nafas atas --><!-- DIUBAH: 'bottom-28' menjadi 'bottom-32' untuk ruang nafas bawah --><div class="absolute left-0 right-0 top-24 bottom-32 z-10 overflow-y-auto">
+        <!-- Kotak Merah Marun Transparan --><!-- Diubah: 'rounded-none' untuk menghilangkan border radius, 'border-x-0' untuk menghilangkan border kiri-kanan --><div class="relative w-full h-full bg-red-950/70 backdrop-blur-sm border-t-2 border-b-2 border-red-600/70 shadow-xl overflow-hidden rounded-none border-x-0">
+            
+            <!-- Konten Teks (Sesuai referensi visual) --><div class="p-6 md:p-8 flex items-center justify-center h-full">
+                <!-- MEMO: Diubah agar lebar teks merentang penuh sesuai lebar visual footer (w-11/12 max-w-5xl) dan dipastikan responsif -->
+                <div class="text-white text-center w-full max-w-screen-2xl mx-auto">
+                    <!-- Hapus tag H2 sesuai permintaan --><h2 class="text-3xl md:text-4xl font-extrabold mb-6 text-red-300"></h2>
+                    <ol class="list-decimal list-inside space-y-5 text-lg md:text-[35px] text-left px-4 sm:px-8">
+                        <li class="pl-2">Tantangan dalam babak ini adalah memorize (mengingat).</li>
+                        <li class="pl-2">Soal berupa beberapa istilah dalam Ilmu yang ditampilkan secara acak dan bergantian dan peserta diminta untuk menjawab dengan angka sesuai pertanyaan.</li>
+                        <li class="pl-2">Sebanyak 5 peserta yang menjawab dengan cepat dan tepat akan lolos pada babak berikutnya.</li>
+                        <li class="pl-2">Jawaban ditulis di tablet yang telah disediakan.</li>
+                        <li class="pl-2">Jika jawaban benar maka peserta langsung menuju ruang babak kedua.</li>
+                        <li class="pl-2">Jika jawaban salah maka kembali lagi pada posisi semula.</li>
+                        <li class="pl-2">Dilarang berdiskusi selama sesi menjawab berlangsung.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Gambar Bawah (Footer) --><!-- (FIXED) 'bottom-0' mentok ke bawah --><!-- Diubah: max-w-4xl menjadi max-w-5xl --><img src="https://fyyzfjooysfhasahnddc.supabase.co/storage/v1/object/public/Assets/footer.png" 
+         alt="Footer Aplikasi" 
+         class="fixed bottom-0 left-1/2 -translate-x-1/2 w-11/12 max-w-5xl h-auto z-30"> 
+
+    <!-- SCRIPT UNTUK RULER ANGKA (BISA DIHAPUS) -->
+    <script>
+        function createRulers() {
+            const rulerTop = document.getElementById('ruler-top');
+            const rulerLeft = document.getElementById('ruler-left');
+
+            // Kosongkan ruler sebelum menggambar ulang
+            rulerTop.innerHTML = '';
+            rulerLeft.innerHTML = '';
+
+            if (!rulerTop || !rulerLeft) return;
+
+            const topWidth = rulerTop.offsetWidth;
+            const leftHeight = rulerLeft.offsetHeight;
+
+            // Buat tanda di ruler atas (horizontal)
+            for (let i = 0; i < topWidth; i += 10) {
+                const tick = document.createElement('span');
+                tick.style.position = 'absolute';
+                tick.style.left = i + 'px';
+                tick.style.top = '0';
+                tick.style.width = '1px';
+                tick.style.backgroundColor = '#888';
+
+                if (i % 100 === 0 && i > 0) {
+                    tick.style.height = '15px';
+                    tick.style.backgroundColor = '#000';
+                    
+                    const number = document.createElement('span');
+                    number.style.position = 'absolute';
+                    number.style.left = (i + 3) + 'px';
+                    number.style.top = '5px';
+                    number.style.fontSize = '10px';
+                    number.style.color = '#000';
+                    number.textContent = i;
+                    rulerTop.appendChild(number);
+
+                } else if (i % 50 === 0) {
+                    tick.style.height = '10px';
+                    tick.style.backgroundColor = '#333';
+                } else {
+                    tick.style.height = '5px';
+                }
+                rulerTop.appendChild(tick);
+            }
+
+            // Buat tanda di ruler kiri (vertikal)
+            for (let i = 0; i < leftHeight; i += 10) {
+                const tick = document.createElement('span');
+                tick.style.position = 'absolute';
+                tick.style.top = i + 'px';
+                tick.style.left = '0';
+                tick.style.height = '1px';
+                tick.style.backgroundColor = '#888';
+
+                if (i % 100 === 0 && i > 0) {
+                    tick.style.width = '15px';
+                    tick.style.backgroundColor = '#000';
+                    
+                    const number = document.createElement('span');
+                    number.style.position = 'absolute';
+                    number.style.top = (i + 3) + 'px';
+                    number.style.left = '5px';
+                    number.style.fontSize = '10px';
+                    number.style.color = '#000';
+                    number.textContent = i;
+                    // Untuk memutar teks agar mudah dibaca di ruler kiri
+                    number.style.writingMode = 'vertical-rl';
+                    number.style.transform = 'rotate(180deg)';
+                    number.style.lineHeight = '1';
+                    rulerLeft.appendChild(number);
+                    
+                } else if (i % 50 === 0) {
+                    tick.style.width = '10px';
+                    tick.style.backgroundColor = '#333';
+                } else {
+                    tick.style.width = '5px';
+                }
+                rulerLeft.appendChild(tick);
+            }
+        }
+
+        window.addEventListener('load', createRulers);
+        window.addEventListener('resize', createRulers);
+    </script>
+    <!-- AKHIR SCRIPT RULER -->
+</body>
+</html>
+
